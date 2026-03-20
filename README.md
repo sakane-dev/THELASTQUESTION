@@ -2,7 +2,7 @@
 
 https://pages.sakane.dev/THELASTQUESTION
 
-## 覚醒機構Webサイトデザイン案 No.2
+## 覚醒機構Webサイトデザイン案 No.3
 
 ### 概要
 
