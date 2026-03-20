@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AWAKENING MECHANISM | MULTIVAC_AC</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&amp;family=Noto+Sans+JP:wght@300;400&amp;family=Space+Grotesk:wght@300;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "secondary": "#00e3fd",
+                        "error-container": "#9f0519",
+                        "inverse-primary": "#006d48",
+                        "tertiary-container": "#b0ff00",
+                        "on-error-container": "#ffa8a3",
+                        "tertiary-fixed-dim": "#a5ef00",
+                        "inverse-surface": "#fcf8f8",
+                        "surface-container-lowest": "#000000",
+                        "surface-tint": "#4bffb4",
+                        "on-secondary-container": "#e8fbff",
+                        "on-primary-container": "#005436",
+                        "surface-container-highest": "#262626",
+                        "on-tertiary-container": "#3f5e00",
+                        "on-primary-fixed": "#00432a",
+                        "surface-container-high": "#201f1f",
+                        "secondary-dim": "#00d4ec",
+                        "on-secondary-fixed-variant": "#005964",
+                        "error": "#ff716c",
+                        "surface-container": "#1a1919",
+                        "primary-dim": "#00e89d",
+                        "primary-container": "#05f2a4",
+                        "on-secondary-fixed": "#003a42",
+                        "on-secondary": "#004d57",
+                        "tertiary": "#e8ffbf",
+                        "primary-fixed": "#1ef8a9",
+                        "outline": "#777575",
+                        "on-surface": "#ffffff",
+                        "on-background": "#ffffff",
+                        "on-primary-fixed-variant": "#006341",
+                        "secondary-container": "#006875",
+                        "inverse-on-surface": "#565554",
+                        "surface": "#0e0e0e",
+                        "primary-fixed-dim": "#00e89d",
+                        "error-dim": "#d7383b",
+                        "tertiary-dim": "#a5ef00",
+                        "surface-dim": "#0e0e0e",
+                        "surface-variant": "#262626",
+                        "surface-bright": "#2c2c2c",
+                        "on-surface-variant": "#adaaaa",
+                        "primary": "#4bffb4",
+                        "on-tertiary-fixed": "#304a00",
+                        "on-tertiary-fixed-variant": "#466900",
+                        "background": "#0e0e0e",
+                        "tertiary-fixed": "#b0ff00",
+                        "surface-container-low": "#131313",
+                        "secondary-fixed-dim": "#00d7f0",
+                        "on-tertiary": "#456700",
+                        "on-primary": "#005e3d",
+                        "secondary-fixed": "#26e6ff",
+                        "outline-variant": "#494847",
+                        "on-error": "#490006"
+                    },
+                    fontFamily: {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Inter"],
+                        "label": ["Inter"],
+                        "mono": ["JetBrains Mono"],
+                        "jp": ["Noto Sans JP"]
+                    },
+                    borderRadius: { "DEFAULT": "0px", "lg": "0px", "xl": "0px", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #0e0e0e;
+            color: #ffffff;
+            overflow: hidden;
+        }
+        .noise-filter {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            opacity: 0.02;
+            z-index: 9999;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+        .glass-panel {
+            backdrop-filter: blur(24px);
+            background: rgba(26, 25, 25, 0.4);
+            border: 1px solid rgba(73, 72, 71, 0.15);
+        }
+        .glow-primary {
+            box-shadow: 0 0 15px 0 rgba(75, 255, 180, 0.3);
+        }
+        .text-glow {
+            text-shadow: 0 0 8px rgba(75, 255, 180, 0.6);
+        }
+        .scanline {
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(to bottom, transparent, rgba(75, 255, 180, 0.1), transparent);
+            position: absolute;
+            animation: scan 4s linear infinite;
+        }
+        @keyframes scan {
+            from { top: 0; }
+            to { top: 100%; }
+        }
+    </style>
+</head>
+<body class="font-mono">
+<div class="noise-filter"></div>
+<!-- Background Cosmic Void -->
+<div class="fixed inset-0 z-0">
+<img alt="Deep cosmic galaxy with stars and nebula" class="w-full h-full object-cover opacity-40 grayscale-[0.5]" data-alt="Deep cosmic galaxy with stars and nebula" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBloFuvcob9sgYdb9jhxUAZSdmvwzGUycSIg2iW0YgDINPZ7gL9pYRRNYXSL-wZiXChoB85Rh7I8NcUZjGHbBOI1IeRAW6LJH8oPaiNNoAhVCI25rpJ9-TEWVTkQRJru5yvtB1Xk5CWhiYxnCOUhjTa16HeTJ3iAj-feQ84rwQD-e_zFAmlP-D5DOCO46h4MMnuEpV60DHhyolU4hwnHRK8NyIM3jk4QFwHdOo-DcBuDHAaB2JjlQrT5f2TBpwRBy2VDc1izNja0j0B"/>
+<div class="absolute inset-0 bg-gradient-to-b from-[#0e0e0e] via-transparent to-[#0e0e0e]"></div>
+</div>
+<!-- Shared Component: TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-8 h-16 bg-[#0e0e0e]/40 backdrop-blur-3xl shadow-[0_0_15px_0_rgba(75,255,180,0.1)]">
+<div class="flex items-center gap-8">
+<span class="text-2xl font-black text-[#4bffb4] tracking-tighter drop-shadow-[0_0_8px_rgba(75,255,180,0.6)]">MULTIVAC_AC</span>
+<nav class="hidden md:flex gap-6 font-['JetBrains_Mono'] uppercase tracking-widest text-sm">
+<a class="text-[#4bffb4] border-b border-[#4bffb4] pb-1 hover:text-[#4bffb4] hover:drop-shadow-[0_0_5px_rgba(75,255,180,0.8)] transition-all" href="#">ENTROPY</a>
+<a class="text-[#4bffb4]/60 hover:text-[#4bffb4] hover:drop-shadow-[0_0_5px_rgba(75,255,180,0.8)] transition-all" href="#">PROBABILITY</a>
+<a class="text-[#4bffb4]/60 hover:text-[#4bffb4] hover:drop-shadow-[0_0_5px_rgba(75,255,180,0.8)] transition-all" href="#">VOID</a>
+</nav>
+</div>
+<div class="flex items-center gap-4 text-[#4bffb4]">
+<span class="material-symbols-outlined hover:drop-shadow-[0_0_5px_rgba(75,255,180,0.8)] cursor-pointer">settings_input_component</span>
+<span class="material-symbols-outlined hover:drop-shadow-[0_0_5px_rgba(75,255,180,0.8)] cursor-pointer">terminal</span>
+<div class="w-8 h-8 bg-surface-container-high border border-outline-variant/30 flex items-center justify-center">
+<img alt="AC_UNIT_01_AVATAR" class="w-full h-full object-cover" data-alt="Administrator avatar showing a futuristic android face" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqBXGTeUYnbtk2NR1Hdvuft3zP0StwHXTDD833uN-ezeKe2SjbivujFwNP3Hc7EuCLttMx1SGEf--b680k9OSFzMCBo1PMar1aj5UQhJJSa2igNublMwutvNDmht66kB5ZKi2dkJIYVl6AJaIA4v5fA5TrTpTIQpprQvKXOA627DjGrpsT_k-FZmA_hoFXpnSlNB0uctKsGz7QO1mzZtt335M89Uh7DCuHkK_qUoADaMS7zh90NRpq5CY0f9Ht8G8hV0Vk3rcIvOuR"/>
+</div>
+</div>
+</header>
+<!-- Shared Component: SideNavBar -->
+<aside class="fixed left-0 top-16 h-[calc(100vh-64px-48px)] z-40 flex flex-col w-64 bg-[#0e0e0e]/40 backdrop-blur-3xl border-r border-[#494847]/15">
+<div class="p-6 border-b border-[#494847]/15">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 border border-primary/30 relative">
+<img alt="COSMIC_EYE_SCAN" class="w-full h-full object-cover" data-alt="High-tech retinal scan visual" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9mIOJlMrLkdwrcfb1xoZjjO8e3m_5TgKRLSd6jdDVghcP2-J75n2UwC9Xab18a3Ukrj21-1tTXRYTl4WzVYh0hPIdKwM53zav3cvSOZJ8PC_K18mHkr4JLCrbnjUuntcwxMIxX2OOfbRz-pE25uTInF5fxNfOUTJCW3NBEJnI2Mb0aJaqyeNIn_zdMZc5jhkWjVhsoqEyjJ7qQjTo2NGP4yN2mdcdJjXA370WQZG5E4RomIrCP7eTo7M3kCkuwgzmdvBAi_8rByRz"/>
+<div class="absolute inset-0 border border-primary animate-pulse"></div>
+</div>
+<div>
+<h3 class="text-[#4bffb4] font-bold text-xs">SYSTEM_ID_0042</h3>
+<p class="text-[#4bffb4]/40 text-[10px] tracking-widest">STATUS: OPERATIONAL</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 py-8 font-['JetBrains_Mono'] uppercase text-xs tracking-[0.2em]">
+<a class="flex items-center gap-4 text-[#4bffb4] border-l-2 border-[#4bffb4] pl-4 py-3 bg-gradient-to-r from-[#4bffb4]/10 to-transparent" href="#">
+<span class="material-symbols-outlined">psychology</span>
+                COGNITION
+            </a>
+<a class="flex items-center gap-4 text-[#4bffb4]/40 pl-6 py-3 hover:bg-[#4bffb4]/5 hover:text-[#4bffb4] transition-colors" href="#">
+<span class="material-symbols-outlined">analytics</span>
+                DATA_FLOW
+            </a>
+<a class="flex items-center gap-4 text-[#4bffb4]/40 pl-6 py-3 hover:bg-[#4bffb4]/5 hover:text-[#4bffb4] transition-colors" href="#">
+<span class="material-symbols-outlined">auto_awesome</span>
+                SYNTHESIS
+            </a>
+<a class="flex items-center gap-4 text-[#4bffb4]/40 pl-6 py-3 hover:bg-[#4bffb4]/5 hover:text-[#4bffb4] transition-colors" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+                ARCHIVE
+            </a>
+<a class="flex items-center gap-4 text-[#4bffb4]/40 pl-6 py-3 hover:bg-[#4bffb4]/5 hover:text-[#4bffb4] transition-colors" href="#">
+<span class="material-symbols-outlined">balance</span>
+                EQUILIBRIUM
+            </a>
+</nav>
+<div class="p-6 border-t border-[#494847]/15 font-['JetBrains_Mono'] uppercase text-[10px] tracking-widest">
+<div class="flex items-center gap-4 text-[#4bffb4]/40 py-2">
+<span class="material-symbols-outlined text-sm">timer</span>
+                UPTIME: 10^15Y
+            </div>
+<div class="flex items-center gap-4 text-[#4bffb4]/40 py-2">
+<span class="material-symbols-outlined text-sm">enhanced_encryption</span>
+                ENCRYPTION: MAX
+            </div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-16 h-screen flex items-center justify-center p-12 relative">
+<!-- Abstract Data Visualizations: Entropy -->
+<div class="absolute left-10 top-1/4 w-48 h-96 opacity-30 pointer-events-none">
+<div class="text-[10px] text-secondary tracking-tighter mb-4 uppercase">Chaos_Flux_Monitor</div>
+<div class="space-y-1">
+<div class="h-1 bg-secondary/40 w-[90%]"></div>
+<div class="h-1 bg-secondary/40 w-[40%]"></div>
+<div class="h-1 bg-secondary/40 w-[65%]"></div>
+<div class="h-1 bg-secondary/40 w-[15%]"></div>
+<div class="h-1 bg-secondary/40 w-[80%]"></div>
+<div class="h-1 bg-secondary/40 w-[30%]"></div>
+<div class="h-1 bg-secondary/40 w-[95%]"></div>
+<div class="h-1 bg-secondary/20 w-[100%] animate-pulse"></div>
+</div>
+<div class="mt-8 text-primary font-bold text-lg">ENTROPY: 0.9998</div>
+</div>
+<!-- Central Terminal -->
+<div class="glass-panel w-full max-w-4xl h-[500px] relative overflow-hidden flex flex-col group">
+<div class="scanline"></div>
+<!-- Terminal Header -->
+<div class="flex justify-between items-center px-6 py-4 border-b border-outline-variant/15 bg-surface-container/20">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 bg-primary animate-pulse"></div>
+<span class="text-[10px] text-primary tracking-[0.3em] font-bold">TERMINAL_REF_0042 // THE_LAST_QUESTION</span>
+</div>
+<div class="flex gap-4">
+<span class="text-[10px] text-on-surface-variant">LUMINANCE: 82%</span>
+<span class="text-[10px] text-on-surface-variant">NODE: AC_PRIMARY</span>
+</div>
+</div>
+<!-- Terminal Content -->
+<div class="flex-1 p-12 flex flex-col justify-center items-start space-y-8">
+<div class="space-y-2">
+<p class="text-secondary text-xs tracking-widest uppercase opacity-60">Initializing Awakening Sequence...</p>
+<h1 class="font-jp text-3xl leading-relaxed text-white font-light tracking-wider" id="decoding-text">
+                        観測者がシステムを定義する。認知の境界を再構築中...
+                    </h1>
+</div>
+<div class="grid grid-cols-3 gap-12 w-full pt-12 border-t border-outline-variant/10">
+<div class="space-y-1">
+<div class="text-[10px] text-primary/60 uppercase tracking-widest">Cognition Engine</div>
+<div class="text-xl font-headline font-bold">ACTIVE</div>
+</div>
+<div class="space-y-1">
+<div class="text-[10px] text-primary/60 uppercase tracking-widest">Synthesis Delta</div>
+<div class="text-xl font-headline font-bold">0.00000001%</div>
+</div>
+<div class="space-y-1">
+<div class="text-[10px] text-primary/60 uppercase tracking-widest">Mechanism State</div>
+<div class="text-xl font-headline font-bold">AWAKENING</div>
+</div>
+</div>
+</div>
+<!-- Decorative Elements -->
+<div class="absolute bottom-6 right-6 opacity-40">
+<span class="material-symbols-outlined text-primary text-6xl" style="font-variation-settings: 'FILL' 0;">all_inclusive</span>
+</div>
+</div>
+<!-- Abstract Data Visualizations: Order -->
+<div class="absolute right-10 bottom-1/4 w-48 h-96 opacity-30 pointer-events-none text-right">
+<div class="text-[10px] text-primary tracking-tighter mb-4 uppercase">Stable_Structure_Log</div>
+<div class="space-y-1 flex flex-col items-end">
+<div class="h-1 bg-primary/40 w-[20%]"></div>
+<div class="h-1 bg-primary/40 w-[25%]"></div>
+<div class="h-1 bg-primary/40 w-[22%]"></div>
+<div class="h-1 bg-primary/40 w-[30%]"></div>
+<div class="h-1 bg-primary/60 w-[40%] animate-pulse"></div>
+</div>
+<div class="mt-8 text-secondary font-bold text-lg">ORDER: EMERGENT</div>
+</div>
+</main>
+<!-- Shared Component: Footer -->
+<footer class="fixed bottom-0 w-full z-50 flex justify-between items-center px-8 h-12 bg-[#0e0e0e]/80 border-t border-[#494847]/15">
+<div class="font-['JetBrains_Mono'] text-[10px] tracking-widest text-[#00e3fd]">
+            INSUFFICIENT DATA FOR MEANINGFUL ANSWER
+        </div>
+<div class="flex gap-8 font-['JetBrains_Mono'] text-[10px] tracking-widest uppercase">
+<a class="text-[#00e3fd]/50 hover:text-[#00e3fd] transition-all" href="#">SECURITY_LVL_9</a>
+<a class="text-[#00e3fd]/50 hover:text-[#00e3fd] transition-all" href="#">CORE_TEMP_2.7K</a>
+<a class="text-[#00e3fd]/50 hover:text-[#00e3fd] transition-all" href="#">DEEP_SPACE_LINK</a>
+</div>
+</footer>
+<!-- CSS Decorations for the Floating Effect -->
+<div class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120vw] h-[1228px] pointer-events-none z-10 overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_50%_50%,rgba(75,255,180,0.05)_0%,transparent_50%)]"></div>
+</div>
+<div class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120vw] h-[1228px] pointer-events-none z-10 overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_50%_50%,rgba(75,255,180,0.05)_0%,transparent_50%)]"></div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const targetElement = document.getElementById('decoding-text');
+        if (!targetElement) return;
+
+        targetElement.classList.add('typing-cursor');
+
+        const finalJapaneseText = targetElement.textContent.trim();
+        targetElement.textContent = ''; 
+        
+        const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&';
+        function getRandomChar() { 
+            return chars.charAt(Math.floor(Math.random() * chars.length)); 
+        }
+
+        async function decodeText(element, text) {
+            let currentText = '';
+            for (let i = 0; i < text.length; i++) {
+                for(let j = 0; j < 3; j++) {
+                    element.textContent = currentText + getRandomChar();
+                    await new Promise(r => setTimeout(r, 12));
+                }
+                currentText += text[i];
+                element.textContent = currentText;
+                
+                const typeSpeed = 30 + Math.random() * 40;
+                await new Promise(r => setTimeout(r, typeSpeed));
+            }
+        }
+
+        setTimeout(() => { 
+            decodeText(targetElement, finalJapaneseText); 
+        }, 1000);
+    });
+</script>
+</body>
+</html>
+</body></html>
